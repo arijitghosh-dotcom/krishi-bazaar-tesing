@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KrishiBazaar | Smart Farmer-to-Consumer Marketplace</title>
+    <meta name="description"
+        content="Directly connect with local farmers via KrishiBazaar. Transparent, fair, and smart.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="light-mode">
+    <header class="header">
+        <nav class="nav container">
+            <div class="logo" data-view="home">
+                <i data-lucide="sprout" class="logo-icon"></i>
+                <span>KrishiBazaar</span>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <!-- Navigation will be dynamically updated based on auth status -->
+                <li><a href="#" data-view="home">Home</a></li>
+                <li><a href="#" data-view="marketplace">Marketplace</a></li>
+                <li class="auth-buttons">
+                    <button class="btn btn-outline" data-view="login">Login</button>
+                    <button class="btn btn-primary" data-view="register">Register</button>
+                </li>
+            </ul>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="btn-icon-outline" title="Toggle Dark/Light Mode">
+                    <i data-lucide="moon" id="theme-icon"></i>
+                </button>
+                <div class="mobile-menu-btn" id="mobile-menu-btn">
+                    <i data-lucide="menu"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="app-root">
+        <!-- Views will be rendered here -->
+        <section id="home-view" class="view active">
+            <div class="hero">
+                <div class="hero-content container">
+                    <h1 class="hero-title">Direct from the Farm to <span class="text-gradient">Your Table.</span></h1>
+                    <p class="hero-subtitle">Supporting local farmers, ensuring fair prices, and delivering the freshest
+                        produce to your doorstep.</p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary btn-lg" data-view="marketplace">Explore Marketplace</button>
+                        <button class="btn btn-outline btn-lg" data-view="register">Join as Farmer</button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <!-- Glassmorphism card placeholder -->
+                    <div class="hero-card">
+                        <div class="card-badge">New Arrival</div>
+                        <div class="card-image-placeholder"></div>
+                        <div class="card-details">
+                            <h3>Organic Golden Wheat</h3>
+                            <p>Freshly harvested from Punjab Plains</p>
+                            <div class="card-footer">
+                                <span class="price">$45/quintal</span>
+                                <button class="btn-icon"><i data-lucide="shopping-cart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Other views will be injected here via JavaScript -->
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <div class="logo">
+                    <i data-lucide="sprout" class="logo-icon"></i>
+                    <span>KrishiBazaar</span>
+                </div>
+                <p class="mt-1">Empowering local farmers and bringing fresh, organic produce directly to your doorstep.
+                    Join our mission for a sustainable future.</p>
+                <div class="social-links mt-1">
+                    <a href="#"><i data-lucide="facebook"></i></a>
+                    <a href="#"><i data-lucide="twitter"></i></a>
+                    <a href="#"><i data-lucide="instagram"></i></a>
+                    <a href="#"><i data-lucide="linkedin"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#" data-view="home">Home</a></li>
+                    <li><a href="#" data-view="marketplace">Marketplace</a></li>
+                    <li><a href="#" data-view="register">Join as Farmer</a></li>
+                    <li><a href="#" data-view="login">Consumer Login</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#" data-view="contact">Contact Us</a></li>
+                    <li><a href="#" data-view="privacy">Privacy Policy</a></li>
+                    <li><a href="#" data-view="terms">Terms of Service</a></li>
+                    <li><a href="#">FAQs</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <p>Stay updated with our latest harvest news.</p>
+                <form class="newsletter-form mt-1" onsubmit="event.preventDefault()">
+                    <input type="email" placeholder="Email address" class="footer-input">
+                    <button type="submit" class="btn btn-primary btn-sm">Join</button>
+                </form>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 KrishiBazaar. All rights reserved. Designed with ❤️ for Farmers.</p>
+        </div>
+    </footer>
+
+    <!-- Overlay Loader -->
+    <div id="loader" class="loader-overlay hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
